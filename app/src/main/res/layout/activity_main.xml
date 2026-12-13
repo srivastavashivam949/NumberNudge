@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <Switch
+            android:id="@+id/swEnabled"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Send me questions"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:alpha="0.7" />
+
+        <TextView style="@style/SectionLabel" android:text="Active hours" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="From" />
+            <Spinner android:id="@+id/spStart" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="to" />
+            <Spinner android:id="@+id/spEnd" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        </LinearLayout>
+
+        <TextView style="@style/SectionLabel" android:text="How often" />
+        <Spinner android:id="@+id/spInterval" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <TextView style="@style/SectionLabel" android:text="Number sizes" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <CheckBox android:id="@+id/cb2" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="2-digit" />
+            <CheckBox android:id="@+id/cb3" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="3-digit" />
+            <CheckBox android:id="@+id/cb4" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="4-digit" />
+        </LinearLayout>
+
+        <TextView style="@style/SectionLabel" android:text="Operations" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <CheckBox android:id="@+id/cbAdd" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Addition (+)" />
+            <CheckBox android:id="@+id/cbSub" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Subtraction (−)" />
+        </LinearLayout>
+
+        <TextView style="@style/SectionLabel" android:text="Numbers per question (running total)" />
+        <Spinner android:id="@+id/spTerms" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <TextView style="@style/SectionLabel" android:text="Counts as right if" />
+        <Spinner android:id="@+id/spTolerance" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <Button
+            android:id="@+id/btnSave"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Save" />
+
+        <Button
+            android:id="@+id/btnNow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Send a question now" />
+
+        <Button
+            android:id="@+id/btnBattery"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Battery settings (so reminders aren't killed)" />
+
+        <TextView style="@style/SectionLabel" android:text="Your stats" />
+        <TextView android:id="@+id/tvStats" android:layout_width="match_parent" android:layout_height="wrap_content" />
+
+        <TextView style="@style/SectionLabel" android:text="Recent" />
+        <TextView
+            android:id="@+id/tvHistory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:lineSpacingExtra="4dp"
+            android:textIsSelectable="true"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnReset"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Reset stats" />
+    </LinearLayout>
+</ScrollView>
