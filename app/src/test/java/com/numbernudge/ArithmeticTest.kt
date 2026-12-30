@@ -17,6 +17,13 @@ class ArithmeticTest {
         assertEquals(Verdict.WRONG, Grader.grade(1, 0, 10))
     }
 
+    @Test fun gradeLowTolerances() {
+        assertEquals(Verdict.CLOSE, Grader.grade(1010, 1000, 1))   // exactly 1% off
+        assertEquals(Verdict.WRONG, Grader.grade(1011, 1000, 1))
+        assertEquals(Verdict.EXACT, Grader.grade(1000, 1000, 0))
+        assertEquals(Verdict.WRONG, Grader.grade(1001, 1000, 0))   // 0 = exact only
+    }
+
     @Test fun parsesWhatPeopleType() {
         assertEquals(5243L, Grader.parse("5,243"))
         assertEquals(5243L, Grader.parse(" 5 243 "))

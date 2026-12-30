@@ -94,7 +94,11 @@ class AnswerReceiver : BroadcastReceiver() {
         Notifier.postResult(ctx, title, body)
     }
 
-    private fun pct(x: Double) = if (x < 10) "%.1f%%".format(x) else "%.0f%%".format(x)
+    private fun pct(x: Double) = when {
+        x < 0.05 -> "less than 0.1%"   // a near miss would otherwise read "off by 0.0%"
+        x < 10 -> "%.1f%%".format(x)
+        else -> "%.0f%%".format(x)
+    }
 
     private fun stamp() = SimpleDateFormat("d MMM HH:mm", Locale.getDefault()).format(Date())
 }

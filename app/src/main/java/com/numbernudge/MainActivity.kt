@@ -34,8 +34,8 @@ class MainActivity : Activity() {
     }
     private val termOptions = listOf(2, 3, 4)
     private val termLabels = listOf("2 numbers", "2–3 numbers", "2–4 numbers")
-    private val toleranceOptions = listOf(5, 10, 15, 20)
-    private val toleranceLabels = toleranceOptions.map { "within $it%" }
+    private val toleranceOptions = listOf(0, 1, 2, 3, 4, 5, 10, 15, 20)
+    private val toleranceLabels = toleranceOptions.map { if (it == 0) "exact answer only" else "within $it%" }
 
     private lateinit var swEnabled: Switch
     private lateinit var spStart: Spinner
